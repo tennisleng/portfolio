@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { FileText, Download, ExternalLink } from "lucide-react";
 
 interface DocumentEmbedProps {
@@ -8,21 +9,27 @@ interface DocumentEmbedProps {
 }
 
 export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps) => {
-  // Force re-render key - changes when component mounts to ensure PDF reloads
-  const [renderKey, setRenderKey] = useState(0);
-  
-  // Re-render the PDF object when the component mounts or pdfUrl changes
-  useEffect(() => {
-    setRenderKey(prev => prev + 1);
-  }, [pdfUrl]);
+  const location = useLocation();
+  const [isLoading, setIsLoading] = useState(true);
+  const [iframeKey, setIframeKey] = useState(Date.now());
   
   // Resolve the URL with the base path for GitHub Pages
   const resolvedUrl = pdfUrl.startsWith('/') 
     ? `${import.meta.env.BASE_URL}${pdfUrl.slice(1)}` 
     : pdfUrl;
   
-  // Add cache buster to force reload
-  const pdfUrlWithCacheBuster = `${resolvedUrl}?v=${renderKey}#toolbar=1&navpanes=0&view=FitH`;
+  // Force remount when location changes or component mounts
+  useEffect(() => {
+    setIsLoading(true);
+    setIframeKey(Date.now());
+    
+    // Small delay to ensure DOM updates before showing iframe
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 100);
+    
+    return () => clearTimeout(timer);
+  }, [location.pathname, pdfUrl]);
   
   return (
     <div className="glass-card overflow-hidden">
@@ -56,44 +63,41 @@ export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps
           </a>
         </div>
       </div>
-      {/* PDF Viewer using object tag with fallback - key forces re-render on navigation */}
+      {/* PDF Viewer - conditionally render to force complete remount */}
       <div className="relative w-full bg-muted/20" style={{ height: '800px' }}>
-        <object
-          key={renderKey}
-          data={pdfUrlWithCacheBuster}
-          type="application/pdf"
-          className="absolute inset-0 w-full h-full"
-          aria-label={title}
-        >
-          {/* Fallback for browsers that can't display PDF in object tag */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-            <FileText className="w-16 h-16 text-muted-foreground mb-4" />
-            <p className="text-muted-foreground mb-4">
-              Unable to display PDF inline. Click below to view or download.
-            </p>
-            <div className="flex gap-3">
-              <a
-                href={resolvedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Open PDF
-              </a>
-              <a
-                href={resolvedUrl}
-                download
-                className="inline-flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/80 transition-colors"
-              >
-                <Download className="w-4 h-4" />
-                Download
-              </a>
-            </div>
+        {isLoading ? (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="animate-pulse text-muted-foreground">Loading PDF...</div>
           </div>
-        </object>
+        ) : (
+          <iframe
+            key={iframeKey}
+            src={`${resolvedUrl}?t=${iframeKey}#toolbar=1&navpanes=0&view=FitH`}
+            className="absolute inset-0 w-full h-full border-0"
+            title={title}
+          />
+        )}
+        {/* Fallback buttons always visible at bottom */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-10">
+          <a
+            href={resolvedUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary/90 backdrop-blur text-primary-foreground rounded-lg hover:bg-primary transition-colors text-sm shadow-lg"
+          >
+            <ExternalLink className="w-4 h-4" />
+            Open in New Tab
+          </a>
+          <a
+            href={resolvedUrl}
+            download
+            className="inline-flex items-center gap-2 px-4 py-2 bg-secondary/90 backdrop-blur text-secondary-foreground rounded-lg hover:bg-secondary transition-colors text-sm shadow-lg"
+          >
+            <Download className="w-4 h-4" />
+            Download
+          </a>
+        </div>
       </div>
     </div>
   );
 };
-
