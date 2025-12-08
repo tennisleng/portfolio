@@ -1,45 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GitHub Pages SPA redirect handler -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          var pathname = l.pathname;
+          // Remove trailing slash if present for proper URL construction
+          if (pathname.endsWith("/")) {
+            pathname = pathname.slice(0, -1);
+          }
+          window.history.replaceState(null, null, pathname + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <title>
+      Andrew Leng | Software Engineer, Robotics & High-Performance Computing
+    </title>
+    <meta
+      name="description"
+      content="Portfolio of Andrew Leng - Georgia Tech CS student specializing in robotics, high-performance computing, and technical communication. Bridging the world of bits and atoms."
+    />
+    <meta name="author" content="Andrew Leng" />
+    <meta
+      name="keywords"
+      content="Andrew Leng, Georgia Tech, Computer Science, Robotics, SLAM, High-Performance Computing, Technical Communication, Portfolio"
+    />
+    <link rel="canonical" href="https://andrewleng-portfolio.lovable.app/" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- GitHub Pages SPA redirect handler -->
-  <script type="text/javascript">
-    (function (l) {
-      if (l.search[1] === '/') {
-        var decoded = l.search.slice(1).split('&').map(function (s) {
-          return s.replace(/~and~/g, '&')
-        }).join('?');
-        window.history.replaceState(null, null,
-          l.pathname.slice(0, -1) + decoded + l.hash
-        );
-      }
-    }(window.location))
-  </script>
-  <title>Andrew Leng | Software Engineer, Robotics & High-Performance Computing</title>
-  <meta name="description"
-    content="Portfolio of Andrew Leng - Georgia Tech CS student specializing in robotics, high-performance computing, and technical communication. Bridging the world of bits and atoms." />
-  <meta name="author" content="Andrew Leng" />
-  <meta name="keywords"
-    content="Andrew Leng, Georgia Tech, Computer Science, Robotics, SLAM, High-Performance Computing, Technical Communication, Portfolio" />
-  <link rel="canonical" href="https://andrewleng-portfolio.lovable.app/" />
+    <meta
+      property="og:title"
+      content="Andrew Leng | Software Engineer, Robotics & HPC"
+    />
+    <meta
+      property="og:description"
+      content="Technical communication portfolio showcasing robotics research, quantitative trading experience, and high-performance systems development."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://lovable.dev/opengraph-image-p98pqg.png"
+    />
 
-  <meta property="og:title" content="Andrew Leng | Software Engineer, Robotics & HPC" />
-  <meta property="og:description"
-    content="Technical communication portfolio showcasing robotics research, quantitative trading experience, and high-performance systems development." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Andrew Leng | Software Engineer, Robotics & HPC"
+    />
+    <meta
+      name="twitter:description"
+      content="Bridging the gap between the world of bits and the world of atoms."
+    />
+    <meta
+      name="twitter:image"
+      content="https://lovable.dev/opengraph-image-p98pqg.png"
+    />
+  </head>
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Andrew Leng | Software Engineer, Robotics & HPC" />
-  <meta name="twitter:description" content="Bridging the gap between the world of bits and the world of atoms." />
-  <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
