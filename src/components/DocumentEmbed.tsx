@@ -12,6 +12,16 @@ export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps
     ? `${import.meta.env.BASE_URL}${pdfUrl.slice(1)}` 
     : pdfUrl;
   
+  // Create absolute URL for the PDF (needed for some embed methods)
+  const getAbsoluteUrl = (path: string) => {
+    if (typeof window !== 'undefined') {
+      return new URL(path, window.location.origin).href;
+    }
+    return path;
+  };
+
+  const absoluteUrl = getAbsoluteUrl(resolvedUrl);
+  
   return (
     <div className="glass-card overflow-hidden">
       <div className="p-5 border-b border-border/40 flex items-center justify-between bg-card/40">
@@ -44,19 +54,42 @@ export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps
           </a>
         </div>
       </div>
-      {/* PDF Viewer with better aspect ratio and minimal empty space */}
+      {/* PDF Viewer using object tag with fallback */}
       <div className="relative w-full bg-muted/20" style={{ height: '800px' }}>
-        <iframe
-          src={`${resolvedUrl}#view=FitH&toolbar=1&navpanes=0`}
+        <object
+          data={`${resolvedUrl}#toolbar=1&navpanes=0&view=FitH`}
+          type="application/pdf"
           className="absolute inset-0 w-full h-full"
-          title={title}
-          style={{
-            border: 'none',
-            display: 'block'
-          }}
-        />
+          aria-label={title}
+        >
+          {/* Fallback for browsers that can't display PDF in object tag */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+            <FileText className="w-16 h-16 text-muted-foreground mb-4" />
+            <p className="text-muted-foreground mb-4">
+              Unable to display PDF inline. Click below to view or download.
+            </p>
+            <div className="flex gap-3">
+              <a
+                href={resolvedUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" />
+                Open PDF
+              </a>
+              <a
+                href={resolvedUrl}
+                download
+                className="inline-flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/80 transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                Download
+              </a>
+            </div>
+          </div>
+        </object>
       </div>
     </div>
   );
 };
-
