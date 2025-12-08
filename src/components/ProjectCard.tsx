@@ -1,91 +1,54 @@
-import { Project } from '../types/github';
-import { formatDate } from '../services/github';
-import './ProjectCard.css';
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
-    project: Project;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  path: string;
+  tag: string;
+  className?: string;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
-    return (
-        <article className="project-card card" aria-labelledby={`project-${project.id}-title`}>
-            <div className="project-card-header">
-                <h3 id={`project-${project.id}-title`} className="project-card-title">
-                    <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-card-link"
-                    >
-                        {project.displayName}
-                        <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            className="project-card-external"
-                            aria-hidden="true"
-                        >
-                            <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                    </a>
-                </h3>
+export const ProjectCard = ({
+  title,
+  description,
+  icon,
+  path,
+  tag,
+  className,
+}: ProjectCardProps) => {
+  return (
+    <Link
+      to={path}
+      className={cn(
+        "group block glass-card p-6 hover:border-primary/50 transition-all duration-300",
+        "hover:shadow-[0_0_30px_hsl(199_89%_48%/0.1)]",
+        className
+      )}
+    >
+      <div className="flex items-start justify-between mb-4">
+        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary/20 transition-colors">
+          {icon}
+        </div>
+        <span className="text-xs font-mono text-muted-foreground bg-muted/50 px-2 py-1 rounded">
+          {tag}
+        </span>
+      </div>
 
-                {project.language && (
-                    <span
-                        className="project-card-language"
-                        style={{ '--lang-color': project.languageColor } as React.CSSProperties}
-                        aria-label={`Primary language: ${project.language}`}
-                    >
-                        <span className="project-card-language-dot" aria-hidden="true"></span>
-                        {project.language}
-                    </span>
-                )}
-            </div>
+      <h3 className="font-mono font-semibold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
+        {title}
+      </h3>
 
-            <p className="project-card-description">
-                {project.description}
-            </p>
+      <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+        {description}
+      </p>
 
-            {project.topics.length > 0 && (
-                <div className="project-card-topics" aria-label="Topics">
-                    {project.topics.slice(0, 4).map(topic => (
-                        <span key={topic} className="project-card-topic">
-                            {topic}
-                        </span>
-                    ))}
-                </div>
-            )}
-
-            <footer className="project-card-footer">
-                <div className="project-card-stats">
-                    {project.stars > 0 && (
-                        <span className="project-card-stat" title="Stars">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z" />
-                            </svg>
-                            <span className="visually-hidden">Stars:</span>
-                            {project.stars}
-                        </span>
-                    )}
-
-                    {project.forks > 0 && (
-                        <span className="project-card-stat" title="Forks">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M6 3a3 3 0 113 3 3.02 3.02 0 00-2 2.82v2.36a3.02 3.02 0 002 2.82 3 3 0 11-3 3v-8a3.02 3.02 0 00-2-2.82A3 3 0 116 3zm12 0a3 3 0 11-3 3 3.02 3.02 0 002 2.82V12a3 3 0 01-3 3H9" />
-                            </svg>
-                            <span className="visually-hidden">Forks:</span>
-                            {project.forks}
-                        </span>
-                    )}
-                </div>
-
-                <span className="project-card-updated">
-                    Updated {formatDate(project.updatedAt)}
-                </span>
-            </footer>
-        </article>
-    );
-}
+      <div className="flex items-center gap-2 text-sm text-primary font-medium">
+        <span>View Project</span>
+        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+      </div>
+    </Link>
+  );
+};

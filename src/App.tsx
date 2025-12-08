@@ -1,56 +1,39 @@
-import './index.css';
-import { useGitHubData } from './hooks/useGitHubData';
-import { Navigation } from './components/Navigation';
-import { Hero } from './components/Hero';
-import { ProjectGrid } from './components/ProjectGrid';
-import { SkillsSection } from './components/SkillsSection';
-import { Footer } from './components/Footer';
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Index from "./pages/Index";
+import SelfAssessment from "./pages/SelfAssessment";
+import JobPortfolio from "./pages/JobPortfolio";
+import CrisisPoster from "./pages/CrisisPoster";
+import CommunityToolkit from "./pages/CommunityToolkit";
 
-const GITHUB_USERNAME = 'tennisleng';
+import NotFound from "./pages/NotFound";
+import ScrollToHash from "./components/ScrollToHash";
 
-function App() {
-  const { user, projects, loading, error } = useGitHubData(GITHUB_USERNAME);
+const queryClient = new QueryClient();
 
-  if (error) {
-    return (
-      <div className="error-container">
-        <div className="container">
-          <h1>Unable to load portfolio</h1>
-          <p>{error}</p>
-          <a
-            href={`https://github.com/${GITHUB_USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-          >
-            View GitHub Profile
-          </a>
-        </div>
-      </div>
-    );
-  }
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter basename="/portfolio">
+        <ScrollToHash />
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/self-assessment" element={<SelfAssessment />} />
+          <Route path="/job-portfolio" element={<JobPortfolio />} />
+          <Route path="/crisis-poster" element={<CrisisPoster />} />
+          <Route path="/community-toolkit" element={<CommunityToolkit />} />
 
-  return (
-    <>
-      <Navigation username={GITHUB_USERNAME} />
-
-      <main id="main-content">
-        <Hero
-          user={user}
-          projectCount={projects.length}
-          loading={loading}
-        />
-
-        <ProjectGrid projects={projects} loading={loading} />
-
-        {!loading && projects.length > 0 && (
-          <SkillsSection projects={projects} />
-        )}
-      </main>
-
-      <Footer username={GITHUB_USERNAME} />
-    </>
-  );
-}
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
 
 export default App;
