@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { PageLayout } from "@/components/PageLayout";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Target, RefreshCw, Layers, Layout, CheckCircle, Quote } from "lucide-react";
@@ -75,7 +76,7 @@ const SelfAssessment = () => {
 
             <div className="prose-content space-y-4">
               <p>
-                <strong>Evidence:</strong> <a href="/job-portfolio#cover-letter" className="text-primary hover:underline">MP1 Cover Letter</a> & Letter to the Instructor.
+                <strong>Evidence:</strong> <Link to="/job-portfolio#cover-letter" className="text-primary hover:underline">MP1 Cover Letter</Link> & Letter to the Instructor.
               </p>
 
               <p>
@@ -102,7 +103,7 @@ const SelfAssessment = () => {
 
             <div className="prose-content space-y-4">
               <p>
-                <strong>Evidence:</strong> <a href="/job-portfolio#reflection-memo" className="text-primary hover:underline">MP1 Reflection Memo</a>.
+                <strong>Evidence:</strong> <Link to="/job-portfolio#reflection-memo" className="text-primary hover:underline">MP1 Reflection Memo</Link>.
               </p>
 
               <p>
@@ -129,7 +130,7 @@ const SelfAssessment = () => {
 
             <div className="prose-content space-y-4">
               <p>
-                <strong>Evidence:</strong> <a href="/crisis-poster#poster" className="text-primary hover:underline">MP2 Crisis Poster</a> & <a href="/community-toolkit#video-tutorial" className="text-primary hover:underline">MP3 Video Tutorial</a>.
+                <strong>Evidence:</strong> <Link to="/crisis-poster#poster" className="text-primary hover:underline">MP2 Crisis Poster</Link> & <Link to="/community-toolkit#video-tutorial" className="text-primary hover:underline">MP3 Video Tutorial</Link>.
               </p>
 
               <p>
@@ -156,7 +157,7 @@ const SelfAssessment = () => {
 
             <div className="prose-content space-y-4">
               <p>
-                <strong>Evidence:</strong> <a href="/job-portfolio#resume" className="text-primary hover:underline">Resume Layout</a> & <a href="/" className="text-primary hover:underline">Portfolio UI</a>.
+                <strong>Evidence:</strong> <Link to="/job-portfolio#resume" className="text-primary hover:underline">Resume Layout</Link> & <Link to="/" className="text-primary hover:underline">Portfolio UI</Link>.
               </p>
 
               <p>
@@ -208,3 +209,4 @@ const SelfAssessment = () => {
 };
 
 export default SelfAssessment;
+
