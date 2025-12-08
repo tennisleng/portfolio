@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { FileText, Download, ExternalLink } from "lucide-react";
 
 interface DocumentEmbedProps {
@@ -7,20 +8,21 @@ interface DocumentEmbedProps {
 }
 
 export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps) => {
+  // Force re-render key - changes when component mounts to ensure PDF reloads
+  const [renderKey, setRenderKey] = useState(0);
+  
+  // Re-render the PDF object when the component mounts or pdfUrl changes
+  useEffect(() => {
+    setRenderKey(prev => prev + 1);
+  }, [pdfUrl]);
+  
   // Resolve the URL with the base path for GitHub Pages
   const resolvedUrl = pdfUrl.startsWith('/') 
     ? `${import.meta.env.BASE_URL}${pdfUrl.slice(1)}` 
     : pdfUrl;
   
-  // Create absolute URL for the PDF (needed for some embed methods)
-  const getAbsoluteUrl = (path: string) => {
-    if (typeof window !== 'undefined') {
-      return new URL(path, window.location.origin).href;
-    }
-    return path;
-  };
-
-  const absoluteUrl = getAbsoluteUrl(resolvedUrl);
+  // Add cache buster to force reload
+  const pdfUrlWithCacheBuster = `${resolvedUrl}?v=${renderKey}#toolbar=1&navpanes=0&view=FitH`;
   
   return (
     <div className="glass-card overflow-hidden">
@@ -54,10 +56,11 @@ export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps
           </a>
         </div>
       </div>
-      {/* PDF Viewer using object tag with fallback */}
+      {/* PDF Viewer using object tag with fallback - key forces re-render on navigation */}
       <div className="relative w-full bg-muted/20" style={{ height: '800px' }}>
         <object
-          data={`${resolvedUrl}#toolbar=1&navpanes=0&view=FitH`}
+          key={renderKey}
+          data={pdfUrlWithCacheBuster}
           type="application/pdf"
           className="absolute inset-0 w-full h-full"
           aria-label={title}
@@ -93,3 +96,4 @@ export const DocumentEmbed = ({ title, description, pdfUrl }: DocumentEmbedProps
     </div>
   );
 };
+
